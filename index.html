@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>薪水小偷：摸魚模擬器</title>
   <style>
     :root {
@@ -31,21 +31,28 @@
     html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
       background: var(--bg);
       color: var(--ink);
       font-family: "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
-      min-height: 100dvh;
-      overflow-x: hidden;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: manipulation;
     }
 
     .app {
       max-width: 460px;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
       margin: 0 auto;
-      padding: 12px 14px 20px;
+      padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      min-height: 100dvh;
+      gap: 6px;
+      overflow: hidden;
     }
 
     /* Top Header */
@@ -53,59 +60,70 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      min-width: 0;
     }
 
     .logo {
-      width: 48px;
-      height: 48px;
+      width: 38px;
+      height: 38px;
       background: var(--yellow);
-      border: 3px solid var(--ink);
-      border-radius: 14px;
-      box-shadow: 0 3px 0 var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 11px;
+      box-shadow: 0 2px 0 var(--ink);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
+      font-size: 20px;
       flex-shrink: 0;
+    }
+
+    .title-wrap {
+      min-width: 0;
     }
 
     .title-wrap h1 {
       margin: 0;
-      font-size: 20px;
+      font-size: clamp(15px, 4.3vw, 18px);
       font-weight: 900;
-      letter-spacing: 0.5px;
-      line-height: 1.2;
+      letter-spacing: 0.2px;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .best-record {
-      margin-top: 2px;
-      font-size: 13px;
+      margin-top: 1px;
+      font-size: 11.5px;
       font-weight: 800;
       color: #D97706;
+      white-space: nowrap;
     }
 
     .sound-btn {
       background: var(--card);
-      border: 3px solid var(--ink);
+      border: 2.5px solid var(--ink);
       border-radius: 999px;
-      box-shadow: 0 3px 0 var(--ink);
-      padding: 8px 14px;
-      font-size: 14px;
+      box-shadow: 0 2px 0 var(--ink);
+      padding: 5px 11px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--ink);
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       transition: transform 0.08s;
       flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .sound-btn:active {
@@ -116,65 +134,74 @@
     /* Card base */
     .card {
       background: var(--card);
-      border: 3px solid var(--ink);
-      border-radius: 18px;
-      box-shadow: 0 4px 0 var(--ink);
+      border: 2.5px solid var(--ink);
+      border-radius: 14px;
+      box-shadow: 0 3px 0 var(--ink);
     }
 
     /* Day & KPI Card */
     .kpi-card {
-      padding: 12px 14px;
+      padding: 7px 11px;
+      flex-shrink: 0;
     }
 
     .day-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      gap: 6px;
+      margin-bottom: 4px;
     }
 
     .day-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      min-width: 0;
     }
 
     .day-badge {
       background: var(--purple);
       color: #fff;
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: 900;
-      padding: 3px 10px;
+      padding: 2px 8px;
       border-radius: 999px;
+      flex-shrink: 0;
     }
 
     .day-name {
-      font-size: 15px;
+      font-size: 13.5px;
       font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .rate-badge {
       background: #FEF3C7;
-      border: 2px solid #F59E0B;
+      border: 1.5px solid #F59E0B;
       color: #B45309;
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: 900;
-      padding: 2px 10px;
+      padding: 1px 8px;
       border-radius: 999px;
+      flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .kpi-text-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .progress-track {
       width: 100%;
-      height: 12px;
+      height: 9px;
       background: #E2E8F0;
       border: 2px solid var(--ink);
       border-radius: 999px;
@@ -197,23 +224,24 @@
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .stat-box {
-      padding: 9px 6px;
+      padding: 5px 4px;
       text-align: center;
     }
 
     .stat-label {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       color: var(--muted);
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
 
     .stat-val {
-      font-size: 22px;
+      font-size: clamp(17px, 4.8vw, 20px);
       font-weight: 900;
       line-height: 1.15;
     }
@@ -222,19 +250,19 @@
     .val-money { color: #059669; }
     .val-combo { color: var(--orange); }
 
-    /* Game Stage */
+    /* Game Stage - Flexes automatically to fit exact remaining viewport */
     .stage {
       position: relative;
       background: linear-gradient(180deg, #E0F2FE 0%, #F8FAFC 62%, #FDE68A 62%, #FCD34D 100%);
-      border: 3px solid var(--ink);
-      border-radius: 20px;
-      box-shadow: 0 4px 0 var(--ink);
-      padding: 12px;
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 0 3px 0 var(--ink);
+      padding: 8px 10px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 280px;
       flex: 1;
+      min-height: 0;
       overflow: hidden;
     }
 
@@ -250,15 +278,20 @@
       align-self: center;
       background: #047857;
       color: #fff;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 900;
-      padding: 5px 14px;
+      padding: 4px 12px;
       border-radius: 999px;
       border: 2px solid var(--ink);
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       z-index: 3;
+      flex-shrink: 0;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .status-pill.warn {
@@ -273,25 +306,27 @@
 
     @keyframes pulse {
       from { transform: scale(1); }
-      to { transform: scale(1.05); }
+      to { transform: scale(1.04); }
     }
 
     /* Boss Area */
     .boss-area {
       position: relative;
       flex: 1;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 145px;
-      margin: 4px 0;
+      gap: 4px;
+      padding: 2px 0;
     }
 
     .boss-alert {
       position: absolute;
       top: 0;
-      font-size: 30px;
+      right: calc(50% - 62px);
+      font-size: 24px;
       font-weight: 900;
       opacity: 0;
       transform: scale(0.5);
@@ -302,14 +337,21 @@
 
     .boss-alert.show {
       opacity: 1;
-      transform: scale(1.15);
+      transform: scale(1.1);
     }
 
     .boss-svg-wrap {
-      width: 112px;
-      height: 112px;
+      width: clamp(68px, 14dvh, 102px);
+      height: clamp(68px, 14dvh, 102px);
       transition: transform 0.12s ease;
       z-index: 2;
+      flex-shrink: 0;
+    }
+
+    .boss-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .boss-svg-wrap.shaking {
@@ -322,23 +364,19 @@
       100% { transform: translateX(-3px) rotate(-2deg); }
     }
 
-    /* Standby Tip Box */
+    /* Compact Standby Tip Pill (no longer blocks Boss) */
     .standby-tip {
-      position: absolute;
-      bottom: 4px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 96%;
-      background: rgba(255, 255, 255, 0.96);
-      border: 2.5px solid var(--ink);
-      border-radius: 14px;
-      box-shadow: 0 3px 0 var(--ink);
-      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      box-shadow: 0 2px 0 var(--ink);
+      padding: 4px 10px;
       text-align: center;
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: 800;
-      line-height: 1.45;
+      line-height: 1.3;
       z-index: 5;
+      max-width: 98%;
     }
 
     .standby-tip.hidden {
@@ -356,7 +394,7 @@
 
     .float-pop {
       position: absolute;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 900;
       color: #059669;
       text-shadow: 0 2px 0 #fff, 0 -1px 0 #fff, 1px 0 0 #fff, -1px 0 0 #fff;
@@ -366,42 +404,44 @@
 
     @keyframes floatUp {
       0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
-      100% { opacity: 0; transform: translate(-50%, -64px) scale(1.15); }
+      100% { opacity: 0; transform: translate(-50%, -56px) scale(1.12); }
     }
 
     /* Desk / Monitor Area */
     .desk-row {
       display: flex;
       align-items: flex-end;
-      gap: 10px;
+      gap: 8px;
       z-index: 3;
+      flex-shrink: 0;
     }
 
     .monitor {
       flex: 1;
+      min-width: 0;
       background: #1E293B;
-      border: 3px solid var(--ink);
-      border-radius: 14px;
+      border: 2.5px solid var(--ink);
+      border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 3px 0 rgba(30, 41, 59, 0.35);
+      box-shadow: 0 2px 0 rgba(30, 41, 59, 0.35);
     }
 
     .monitor-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 6px 10px;
+      padding: 4px 8px;
       background: #0F172A;
     }
 
     .dots {
       display: flex;
-      gap: 5px;
+      gap: 4px;
     }
 
     .dot {
-      width: 9px;
-      height: 9px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
     }
 
@@ -412,10 +452,10 @@
     .screen-tab {
       background: #059669;
       color: #fff;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 6px;
+      padding: 1px 7px;
+      border-radius: 5px;
     }
 
     .screen-tab.slacking {
@@ -424,15 +464,16 @@
 
     .monitor-body {
       background: #FFFFFF;
-      margin: 0 6px 6px;
-      border-radius: 8px;
-      padding: 12px 10px;
-      font-size: 14px;
+      margin: 0 5px 5px;
+      border-radius: 6px;
+      padding: 7px 8px;
+      font-size: 12.5px;
       font-weight: 800;
       color: var(--ink);
-      min-height: 46px;
+      min-height: 36px;
       display: flex;
       align-items: center;
+      line-height: 1.25;
     }
 
     .monitor-body.slacking {
@@ -444,22 +485,22 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
       flex-shrink: 0;
     }
 
     .player-emoji {
-      font-size: 38px;
+      font-size: 32px;
       line-height: 1;
     }
 
     .player-tag {
       background: var(--ink);
       color: #fff;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 900;
-      padding: 3px 8px;
-      border-radius: 8px;
+      padding: 2px 7px;
+      border-radius: 7px;
       white-space: nowrap;
     }
 
@@ -475,34 +516,72 @@
     .hold-btn {
       width: 100%;
       background: linear-gradient(180deg, #FCD34D 0%, #F59E0B 100%);
-      border: 3px solid var(--ink);
-      border-radius: 18px;
-      box-shadow: 0 6px 0 var(--ink);
-      padding: 14px 12px;
+      border: 2.5px solid var(--ink);
+      border-radius: 15px;
+      box-shadow: 0 5px 0 var(--ink);
+      padding: 10px 10px;
       text-align: center;
       cursor: pointer;
       touch-action: none;
+      flex-shrink: 0;
       transition: transform 0.06s, box-shadow 0.06s, background 0.1s;
     }
 
     .hold-btn.holding {
-      transform: translateY(4px);
+      transform: translateY(3px);
       box-shadow: 0 2px 0 var(--ink);
       background: linear-gradient(180deg, #FB923C 0%, #EA580C 100%);
       color: #fff;
     }
 
     .hold-btn-main {
-      font-size: 20px;
+      font-size: clamp(16px, 4.6vw, 19px);
       font-weight: 900;
-      line-height: 1.25;
+      line-height: 1.2;
     }
 
     .hold-btn-sub {
-      margin-top: 3px;
-      font-size: 12px;
+      margin-top: 2px;
+      font-size: 11px;
       font-weight: 800;
       opacity: 0.88;
+    }
+
+    /* Extra compact mode for very short in-app browsers (e.g. LINE / small screens) */
+    @media (max-height: 620px) {
+      .app {
+        padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+        gap: 5px;
+      }
+      .logo {
+        width: 32px;
+        height: 32px;
+        font-size: 17px;
+      }
+      .kpi-card {
+        padding: 5px 9px;
+      }
+      .stat-box {
+        padding: 4px 3px;
+      }
+      .stage {
+        padding: 6px 8px;
+      }
+      .boss-svg-wrap {
+        width: 64px;
+        height: 64px;
+      }
+      .monitor-body {
+        padding: 5px 7px;
+        min-height: 30px;
+        font-size: 12px;
+      }
+      .player-emoji {
+        font-size: 28px;
+      }
+      .hold-btn {
+        padding: 8px 8px;
+      }
     }
 
     /* Modal */
@@ -513,7 +592,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
       z-index: 99;
     }
 
@@ -523,12 +602,14 @@
 
     .modal-card {
       width: 100%;
-      max-width: 390px;
+      max-width: 380px;
+      max-height: 92dvh;
+      overflow-y: auto;
       background: #FFFFFF;
-      border: 3.5px solid var(--ink);
-      border-radius: 22px;
-      box-shadow: 0 8px 0 var(--ink);
-      padding: 20px 18px 18px;
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      box-shadow: 0 7px 0 var(--ink);
+      padding: 18px 16px 16px;
       text-align: center;
       animation: popIn 0.2s ease-out;
     }
@@ -539,44 +620,44 @@
     }
 
     .modal-emoji {
-      font-size: 52px;
+      font-size: 46px;
       line-height: 1;
       margin-bottom: 6px;
     }
 
     .modal-title {
       margin: 0;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 900;
     }
 
     .modal-desc {
-      margin: 6px 0 14px;
-      font-size: 14px;
+      margin: 6px 0 12px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--muted);
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
     .modal-stats {
       background: #FEF9C3;
       border: 2.5px solid var(--ink);
       border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
+      padding: 9px 10px;
+      margin-bottom: 12px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 6px;
     }
 
     .m-stat-label {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       color: var(--muted);
     }
 
     .m-stat-val {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 900;
       color: var(--ink);
     }
@@ -585,19 +666,19 @@
       grid-column: 1 / -1;
       background: var(--ink);
       color: #FDE047;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 900;
-      padding: 5px 10px;
-      border-radius: 10px;
+      padding: 4px 10px;
+      border-radius: 9px;
     }
 
     .modal-btn {
       width: 100%;
-      border: 3px solid var(--ink);
-      border-radius: 14px;
+      border: 2.5px solid var(--ink);
+      border-radius: 13px;
       box-shadow: 0 4px 0 var(--ink);
-      padding: 12px 14px;
-      font-size: 16px;
+      padding: 11px 12px;
+      font-size: 15.5px;
       font-weight: 900;
       cursor: pointer;
       display: block;
@@ -613,13 +694,13 @@
     .btn-primary {
       background: var(--yellow);
       color: var(--ink);
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
 
     .btn-shopee {
       background: linear-gradient(90deg, var(--shopee-1), var(--shopee-2));
       color: #FFFFFF;
-      font-size: 14.5px;
+      font-size: 14px;
       line-height: 1.35;
     }
 
@@ -689,8 +770,7 @@
           <!-- Boss SVG rendered by JS -->
         </div>
         <div class="standby-tip" id="standbyTip">
-          👆 按住下方【按住摸魚】鍵立即開始計時！<br />
-          <span id="standbySub">撐過 20 秒且摸滿 $300 即可進入 Day 2</span>
+          🎯 <span id="standbySub">撐過 20 秒且摸滿 $300 即可進入 Day 2</span>
         </div>
       </div>
 
@@ -776,51 +856,37 @@
 
       // SVG Graphics for Boss
       const BOSS_BACK_SVG = `
-        <svg viewBox="0 0 120 120" width="112" height="112" xmlns="http://www.w3.org/2000/svg">
-          <!-- Hair / Head back -->
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
           <circle cx="60" cy="34" r="22" fill="#334155" stroke="#1E293B" stroke-width="4"/>
           <path d="M40 38 Q60 44 80 38" fill="none" stroke="#1E293B" stroke-width="3"/>
-          <!-- Ears -->
           <circle cx="37" cy="36" r="5" fill="#FDBA74" stroke="#1E293B" stroke-width="3"/>
           <circle cx="83" cy="36" r="5" fill="#FDBA74" stroke="#1E293B" stroke-width="3"/>
-          <!-- Suit Back -->
           <path d="M24 112 C24 72 34 60 60 60 C86 60 96 72 96 112 Z" fill="#1E293B" stroke="#0F172A" stroke-width="4"/>
-          <!-- Collar -->
           <path d="M48 60 L60 68 L72 60" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
-          <!-- BOSS label -->
           <text x="60" y="94" text-anchor="middle" fill="#FACC15" font-size="18" font-weight="900" font-family="sans-serif" letter-spacing="1.5">BOSS</text>
         </svg>
       `;
 
       const BOSS_WARN_SVG = `
-        <svg viewBox="0 0 120 120" width="112" height="112" xmlns="http://www.w3.org/2000/svg">
-          <!-- Head turning -->
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
           <circle cx="60" cy="34" r="22" fill="#FDBA74" stroke="#1E293B" stroke-width="4"/>
           <path d="M38 30 C38 12 82 12 82 30 C74 22 46 22 38 30 Z" fill="#334155" stroke="#1E293B" stroke-width="3"/>
-          <!-- Side glancing eye -->
           <circle cx="71" cy="36" r="4" fill="#1E293B"/>
           <path d="M64 28 L78 31" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Suit -->
           <path d="M24 112 C24 72 34 60 60 60 C86 60 96 72 96 112 Z" fill="#1E293B" stroke="#0F172A" stroke-width="4"/>
           <text x="54" y="94" text-anchor="middle" fill="#FBBF24" font-size="17" font-weight="900" font-family="sans-serif">BOSS</text>
         </svg>
       `;
 
       const BOSS_LOOK_SVG = `
-        <svg viewBox="0 0 120 120" width="112" height="112" xmlns="http://www.w3.org/2000/svg">
-          <!-- Face -->
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
           <circle cx="60" cy="36" r="23" fill="#FCA5A5" stroke="#1E293B" stroke-width="4"/>
-          <!-- Hair -->
           <path d="M37 30 C38 10 82 10 83 30 C75 20 45 20 37 30 Z" fill="#334155" stroke="#1E293B" stroke-width="3"/>
-          <!-- Angry Eyebrows -->
           <path d="M44 28 L56 34" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
           <path d="M76 28 L64 34" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
-          <!-- Glaring Eyes -->
           <circle cx="50" cy="39" r="4" fill="#1E293B"/>
           <circle cx="70" cy="39" r="4" fill="#1E293B"/>
-          <!-- Angry Mouth -->
           <path d="M49 50 Q60 44 71 50" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Suit Front & Tie -->
           <path d="M24 112 C24 72 34 60 60 60 C86 60 96 72 96 112 Z" fill="#1E293B" stroke="#0F172A" stroke-width="4"/>
           <polygon points="52,60 68,60 60,82" fill="#FFFFFF"/>
           <polygon points="57,66 63,66 65,98 60,104 55,98" fill="#EF4444" stroke="#1E293B" stroke-width="2"/>
@@ -924,8 +990,8 @@
       let timeLeft = 20;
       let combo = 1.0;
       let isHolding = false;
-      let state = "standby"; // standby | playing | modal
-      let bossState = "back"; // back | warn | look
+      let state = "standby";
+      let bossState = "back";
       let bossTimer = 0;
       let lastTs = 0;
       let moneyAcc = 0;
@@ -1059,7 +1125,7 @@
         el.className = "float-pop";
         el.textContent = `+$${amount}`;
         el.style.left = `${30 + Math.random() * 40}%`;
-        el.style.top = `${42 + Math.random() * 14}%`;
+        el.style.top = `${40 + Math.random() * 14}%`;
         floatLayer.appendChild(el);
         setTimeout(() => el.remove(), 860);
       }
@@ -1239,7 +1305,7 @@
         rafId = requestAnimationFrame(loop);
       }
 
-      // Events (Pointer + Touch + Mouse fallback + Spacebar)
+      // Events
       holdBtn.addEventListener("pointerdown", startHolding);
       window.addEventListener("pointerup", stopHolding);
       window.addEventListener("pointercancel", stopHolding);
