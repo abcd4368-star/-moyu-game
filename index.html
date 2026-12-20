@@ -30,20 +30,19 @@
       touch-action: manipulation;
     }
 
-    /* 漫畫粗框陰影風格 */
     .comic-box {
       border: 3px solid #1e293b;
       box-shadow: 4px 4px 0px #1e293b;
     }
+
     .comic-box-sm {
       border: 2.5px solid #1e293b;
       box-shadow: 3px 3px 0px #1e293b;
     }
 
-    /* 飄浮金幣動畫 */
     @keyframes floatCoin {
-      0%   { transform: translate(-50%, 0) scale(0.7); opacity: 0; }
-      18%  { transform: translate(-50%, -18px) scale(1.15); opacity: 1; }
+      0% { transform: translate(-50%, 0) scale(0.7); opacity: 0; }
+      18% { transform: translate(-50%, -18px) scale(1.15); opacity: 1; }
       100% { transform: translate(-50%, -78px) scale(0.95); opacity: 0; }
     }
     .coin-pop {
@@ -56,21 +55,19 @@
       z-index: 30;
     }
 
-    /* 老闆肩膀微動（預警狀態） */
     @keyframes bossTwitch {
       0%, 100% { transform: translateX(0) rotate(0deg); }
-      25%      { transform: translateX(-3px) rotate(-2deg); }
-      75%      { transform: translateX(3px) rotate(2deg); }
+      25% { transform: translateX(-3px) rotate(-2deg); }
+      75% { transform: translateX(3px) rotate(2deg); }
     }
     .anim-boss-twitch {
       animation: bossTwitch 0.22s ease-in-out infinite;
       transform-origin: center bottom;
     }
 
-    /* 老闆猛然回頭震動 */
     @keyframes bossSnap {
-      0%   { transform: scale(0.9) rotate(-6deg); }
-      40%  { transform: scale(1.08) rotate(3deg); }
+      0% { transform: scale(0.9) rotate(-6deg); }
+      40% { transform: scale(1.08) rotate(3deg); }
       100% { transform: scale(1) rotate(0deg); }
     }
     .anim-boss-snap {
@@ -78,30 +75,28 @@
       transform-origin: center bottom;
     }
 
-    /* 危險紅框閃爍 */
     @keyframes dangerPulse {
       0%, 100% { box-shadow: inset 0 0 0 6px rgba(239, 68, 68, 0.95), 0 0 20px rgba(239, 68, 68, 0.6); }
-      50%      { box-shadow: inset 0 0 0 10px rgba(220, 38, 38, 1), 0 0 32px rgba(239, 68, 68, 0.9); }
+      50% { box-shadow: inset 0 0 0 10px rgba(220, 38, 38, 1), 0 0 32px rgba(239, 68, 68, 0.9); }
     }
     .danger-border {
       animation: dangerPulse 0.35s ease-in-out infinite;
     }
 
-    /* 黃燈預警閃爍 */
     @keyframes warnPulse {
       0%, 100% { box-shadow: inset 0 0 0 5px rgba(245, 158, 11, 0.85); }
-      50%      { box-shadow: inset 0 0 0 8px rgba(217, 119, 6, 0.4); }
+      50% { box-shadow: inset 0 0 0 8px rgba(217, 119, 6, 0.4); }
     }
     .warn-border {
       animation: warnPulse 0.45s ease-in-out infinite;
     }
 
-    /* 按住摸魚大按鈕 */
     .btn-slack {
       background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
       border: 3.5px solid #1e293b;
       box-shadow: 0 6px 0 #1e293b;
       transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+      touch-action: none;
     }
     .btn-slack.is-slacking {
       background: linear-gradient(180deg, #34d399 0%, #10b981 100%);
@@ -113,10 +108,9 @@
       cursor: not-allowed;
     }
 
-    /* 蓋章動畫 */
     @keyframes stampPop {
-      0%   { transform: scale(2.2) rotate(-14deg); opacity: 0; }
-      70%  { transform: scale(0.92) rotate(-6deg); opacity: 1; }
+      0% { transform: scale(2.2) rotate(-14deg); opacity: 0; }
+      70% { transform: scale(0.92) rotate(-6deg); opacity: 1; }
       100% { transform: scale(1) rotate(-8deg); opacity: 1; }
     }
     .stamp-pop {
@@ -126,7 +120,7 @@
 </head>
 <body class="flex flex-col items-center justify-between px-3 py-2 sm:py-3">
 
-  <!-- 頂部標題與最高紀錄／音效列 -->
+  <!-- 頂部標題與最高紀錄/音效列 -->
   <header class="w-full max-w-md flex items-center justify-between gap-2 mb-1.5">
     <div class="flex items-center gap-2">
       <div class="w-9 h-9 rounded-xl bg-amber-400 comic-box-sm flex items-center justify-center text-xl">
@@ -147,7 +141,7 @@
     </button>
   </header>
 
-  <!-- ==================== 主遊戲區（手機一屏完整操作） ==================== -->
+  <!-- 主遊戲區 -->
   <main id="game-section" class="w-full max-w-md flex-1 flex flex-col justify-between gap-2">
 
     <!-- 關卡橫幅 + 今日摸魚 KPI 進度條 -->
@@ -162,291 +156,206 @@
         </span>
       </div>
 
-      <!-- KPI 進度條 -->
       <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 mb-1">
-        <span id="kpi-label">今日摸魚 KPI：</span>
-        <span id="kpi-text" class="font-black text-slate-900 tabular-nums">$0 / $300</span>
+        <span>今日摸魚 KPI：</span>
+        <span id="kpi-text" class="font-black text-slate-900">$0 / $300</span>
       </div>
-      <div class="w-full h-3 rounded-full bg-slate-200 border-2 border-slate-900 overflow-hidden">
-        <div id="kpi-bar" class="h-full bg-emerald-400 transition-all duration-150" style="width: 0%"></div>
+      <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden border-2 border-slate-800">
+        <div id="kpi-bar" class="h-full bg-emerald-400 transition-all duration-100" style="width: 0%;"></div>
       </div>
     </div>
 
-    <!-- 儀表板：倒數計時 + 累計總薪水 + 連擊倍率 -->
+    <!-- 數據三格 -->
     <div class="grid grid-cols-3 gap-2">
-      <div class="bg-white rounded-2xl comic-box-sm px-2 py-1.5 text-center">
-        <div class="text-[10px] font-bold text-slate-500">距離下班</div>
-        <div id="timer-display" class="text-lg sm:text-xl font-black text-indigo-600 tabular-nums leading-tight">20.0s</div>
+      <div class="bg-white rounded-2xl comic-box-sm py-1.5 px-2 text-center">
+        <div class="text-[11px] font-bold text-slate-500">距離下班</div>
+        <div id="timer-display" class="text-lg sm:text-xl font-black text-indigo-600 leading-tight">20.0s</div>
       </div>
-      <div class="bg-amber-50 rounded-2xl comic-box-sm px-2 py-1.5 text-center">
-        <div class="text-[10px] font-bold text-amber-800">累計總薪水</div>
-        <div id="total-money-display" class="text-lg sm:text-xl font-black text-emerald-600 tabular-nums leading-tight">$0</div>
+      <div class="bg-white rounded-2xl comic-box-sm py-1.5 px-2 text-center">
+        <div class="text-[11px] font-bold text-slate-500">累計總薪水</div>
+        <div id="money-display" class="text-lg sm:text-xl font-black text-emerald-600 leading-tight">$0</div>
       </div>
-      <div class="bg-white rounded-2xl comic-box-sm px-2 py-1.5 text-center">
-        <div class="text-[10px] font-bold text-slate-500">連續摸魚</div>
-        <div id="combo-display" class="text-lg sm:text-xl font-black text-orange-500 tabular-nums leading-tight">x1.0</div>
+      <div class="bg-white rounded-2xl comic-box-sm py-1.5 px-2 text-center">
+        <div class="text-[11px] font-bold text-slate-500">連續摸魚</div>
+        <div id="combo-display" class="text-lg sm:text-xl font-black text-orange-500 leading-tight">x1.0</div>
       </div>
     </div>
 
-    <!-- 辦公室漫畫互動舞台 -->
-    <div id="office-stage" class="relative w-full flex-1 min-h-[235px] max-h-[320px] rounded-3xl bg-gradient-to-b from-sky-100 via-sky-50 to-amber-100 comic-box overflow-hidden flex flex-col justify-between p-3 transition-all">
+    <!-- 辦公室主舞台 -->
+    <div id="stage-box" class="relative flex-1 min-h-[250px] bg-gradient-to-b from-sky-100 via-sky-50 to-slate-100 rounded-2xl comic-box overflow-hidden flex flex-col justify-between p-3">
 
-      <!-- 頂部狀態燈號與躲過提示 -->
-      <div class="flex items-center justify-between gap-2 z-20">
-        <div id="status-pill" class="px-3 py-1 rounded-full bg-emerald-500 border-2 border-slate-900 text-white text-xs font-black flex items-center gap-1.5 shadow-sm">
-          <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
-          <span id="status-text">待機中・按住摸魚鍵開始計時</span>
-        </div>
-        <div id="dodge-badge" class="hidden px-2.5 py-1 rounded-full bg-cyan-400 border-2 border-slate-900 text-slate-900 text-[11px] font-black animate-bounce">
-          😎 躲過一劫！
-        </div>
+      <!-- 頂部狀態標籤 -->
+      <div class="flex items-center justify-between z-10">
+        <span id="status-pill" class="px-2.5 py-1 rounded-full text-xs font-black bg-emerald-600 text-white border-2 border-slate-900 shadow-sm">
+          ● 待機中・按住摸魚鍵開始計時
+        </span>
+        <span id="boss-alert-icon" class="text-2xl hidden">❗</span>
       </div>
 
-      <!-- 老闆巡邏角色區（隔板後方） -->
-      <div class="relative flex-1 flex items-end justify-center pt-1">
-        <!-- 背景窗戶與時鐘 -->
-        <div class="absolute top-1 left-3 w-11 h-9 rounded-lg bg-sky-200/70 border-2 border-slate-400/50"></div>
-        <div class="absolute top-1 right-3 w-9 h-9 rounded-full bg-white/80 border-2 border-slate-400/60 flex items-center justify-center text-[10px] font-black text-slate-500">17:59</div>
+      <!-- 浮動金幣容器 -->
+      <div id="coin-layer" class="absolute inset-0 pointer-events-none overflow-hidden z-20"></div>
+
+      <!-- 中央：提示橫幅 & 老闆角色 -->
+      <div class="relative flex-1 flex flex-col items-center justify-center my-1">
+        <!-- 待機引導氣泡 -->
+        <div id="idle-tip" class="bg-white/95 rounded-2xl comic-box-sm px-3 py-2 text-center max-w-[92%] z-10 mb-2">
+          <p class="text-xs sm:text-sm font-black text-slate-900">👆 按住下方【按住摸魚】鍵立即開始計時！</p>
+          <p id="idle-subtip" class="text-[11px] font-bold text-slate-600 mt-0.5">撐過 20 秒且摸滿 $300 即可進入 Day 2</p>
+        </div>
 
         <!-- 老闆 SVG -->
-        <div id="boss-wrap" class="relative z-10 w-32 h-28 sm:w-36 sm:h-32 flex items-end justify-center"></div>
+        <div id="boss-wrap" class="relative w-32 h-32 flex items-center justify-center transition-transform">
+          <!-- 老闆背影（安全） -->
+          <svg id="boss-svg-safe" viewBox="0 0 120 120" class="w-28 h-28">
+            <rect x="26" y="72" width="68" height="42" rx="14" fill="#334155" stroke="#0f172a" stroke-width="4"/>
+            <path d="M48 72 L60 88 L72 72" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
+            <circle cx="60" cy="46" r="24" fill="#fde68a" stroke="#0f172a" stroke-width="4"/>
+            <path d="M36 44 C36 22, 84 22, 84 44 C84 36, 76 32, 60 32 C44 32, 36 36, 36 44 Z" fill="#475569" stroke="#0f172a" stroke-width="3"/>
+            <circle cx="60" cy="42" r="7" fill="#fca5a5" opacity="0.5"/>
+            <text x="60" y="102" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="900">BOSS</text>
+          </svg>
 
-        <!-- 老闆對話泡泡 -->
-        <div id="boss-bubble" class="hidden absolute top-2 right-2 sm:right-4 z-20 bg-white border-2 border-slate-900 rounded-2xl rounded-bl-none px-2.5 py-1 text-xs font-black text-slate-900 shadow-md">
-          嗯，很認真！
+          <!-- 老闆預警（微動） -->
+          <svg id="boss-svg-warn" viewBox="0 0 120 120" class="w-28 h-28 hidden anim-boss-twitch">
+            <rect x="26" y="72" width="68" height="42" rx="14" fill="#334155" stroke="#0f172a" stroke-width="4"/>
+            <circle cx="60" cy="46" r="24" fill="#fde68a" stroke="#0f172a" stroke-width="4"/>
+            <path d="M36 44 C36 22, 84 22, 84 44 C84 36, 76 32, 60 32 C44 32, 36 36, 36 44 Z" fill="#475569" stroke="#0f172a" stroke-width="3"/>
+            <text x="92" y="30" font-size="24" font-weight="900" fill="#d97706">?</text>
+            <text x="60" y="102" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="900">嗯...?</text>
+          </svg>
+
+          <!-- 老闆回頭（危險） -->
+          <svg id="boss-svg-danger" viewBox="0 0 120 120" class="w-28 h-28 hidden anim-boss-snap">
+            <rect x="26" y="72" width="68" height="42" rx="14" fill="#1e293b" stroke="#0f172a" stroke-width="4"/>
+            <polygon points="56,74 64,74 62,102 60,108 58,102" fill="#ef4444" stroke="#0f172a" stroke-width="2"/>
+            <circle cx="60" cy="46" r="24" fill="#fed7aa" stroke="#0f172a" stroke-width="4"/>
+            <path d="M37 36 C42 20, 78 20, 83 36" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+            <!-- 憤怒眉毛與紅眼 -->
+            <line x1="45" y1="38" x2="56" y2="43" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="75" y1="38" x2="64" y2="43" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="51" cy="47" r="4" fill="#ef4444"/>
+            <circle cx="69" cy="47" r="4" fill="#ef4444"/>
+            <path d="M50 60 Q60 53 70 60" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
         </div>
       </div>
 
-      <!-- 辦公室隔板 + 玩家電腦螢幕 -->
-      <div class="relative z-20 -mx-3 -mb-3 bg-amber-200 border-t-[3px] border-slate-900 px-3 pt-2 pb-2.5 flex items-center justify-between gap-2.5">
-        <div class="flex-1 bg-slate-800 rounded-xl border-[2.5px] border-slate-900 p-1.5 text-white shadow-inner">
-          <div class="flex items-center justify-between mb-1">
-            <div class="flex gap-1">
+      <!-- 底部辦公桌螢幕狀態 -->
+      <div id="desk-card" class="bg-amber-200 rounded-2xl comic-box-sm p-2.5 flex items-center justify-between gap-2 z-10 transition-colors">
+        <div class="flex-1 bg-slate-900 rounded-xl p-2 text-white min-w-0">
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <div class="flex items-center gap-1">
               <span class="w-2 h-2 rounded-full bg-rose-400"></span>
               <span class="w-2 h-2 rounded-full bg-amber-400"></span>
               <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
             </div>
-            <span id="monitor-tag" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-600 text-white">Excel 報表.xlsx</span>
+            <span id="screen-tag" class="text-[10px] font-black px-1.5 py-0.5 rounded bg-emerald-700 text-emerald-100 truncate">Excel 報表.xlsx</span>
           </div>
-          <div id="monitor-content" class="h-10 rounded bg-white text-slate-800 p-1 flex items-center justify-center text-xs font-black text-center leading-tight">
-            📊 正在認真核對 Q4 財務報表...
-          </div>
-        </div>
-
-        <div class="w-14 flex flex-col items-center">
-          <div id="player-emoji" class="text-3xl leading-none">🤓</div>
-          <div id="player-state-label" class="mt-1 text-[10px] font-black px-1.5 py-0.5 rounded bg-slate-900 text-white whitespace-nowrap">
-            認真裝忙
+          <div class="bg-white text-slate-900 rounded-lg px-2 py-1.5 text-xs font-black truncate flex items-center gap-1.5">
+            <span id="screen-emoji">📊</span>
+            <span id="screen-text" class="truncate">正在認真核對 Q4 財務報表...</span>
           </div>
         </div>
-      </div>
 
-      <!-- 飄浮金幣層 -->
-      <div id="coin-layer" class="absolute inset-0 pointer-events-none overflow-hidden z-30"></div>
-
-      <!-- 待機提示條（按住摸魚鍵即消失並啟動計時） -->
-      <div id="ready-banner" class="absolute inset-x-3 top-11 z-30 pointer-events-none flex justify-center">
-        <div class="bg-white/95 border-[2.5px] border-slate-900 rounded-2xl px-3.5 py-2 shadow-md text-center animate-bounce">
-          <div id="ready-title" class="text-xs sm:text-sm font-black text-slate-900">
-            👆 按住下方【按住摸魚】鍵立即開始計時！
-          </div>
-          <div id="ready-desc" class="text-[11px] font-bold text-slate-600 mt-0.5">
-            撐過 20 秒且摸滿 $300 即可進入 Day 2
-          </div>
-        </div>
-      </div>
-
-      <!-- 過關彈出遮罩（進入下一天） -->
-      <div id="day-clear-overlay" class="hidden absolute inset-0 z-40 bg-slate-900/80 backdrop-blur-[2px] flex items-center justify-center p-4">
-        <div class="w-full max-w-[300px] bg-white rounded-2xl comic-box p-4 text-center">
-          <div class="text-3xl mb-1">🎉</div>
-          <h2 id="clear-heading" class="text-lg font-black text-emerald-600">Day 1 準時下班！</h2>
-          <p id="clear-sub" class="text-xs font-bold text-slate-600 mt-1">
-            今日摸魚達標，已安全入袋！
-          </p>
-          <div class="my-3 bg-amber-50 rounded-xl border-2 border-slate-900 p-2.5 grid grid-cols-2 gap-2">
-            <div>
-              <div class="text-[10px] font-bold text-slate-500">本日白領</div>
-              <div id="clear-day-money" class="text-base font-black text-emerald-600">+$380</div>
-            </div>
-            <div>
-              <div class="text-[10px] font-bold text-slate-500">累計總薪水</div>
-              <div id="clear-total-money" class="text-base font-black text-indigo-600">$380</div>
-            </div>
-          </div>
-          <button id="next-day-btn" type="button"
-            class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 comic-box-sm text-sm font-black text-slate-900 active:translate-y-0.5 transition">
-            進入 Day 2 挑戰 →
-          </button>
+        <div class="flex flex-col items-center justify-center shrink-0 w-16">
+          <div id="player-face" class="text-3xl leading-none">🤓</div>
+          <span id="player-badge" class="mt-1 px-1.5 py-0.5 rounded bg-slate-900 text-white text-[10px] font-black">認真裝忙</span>
         </div>
       </div>
     </div>
 
-    <!-- 下方核心操作大按鈕 -->
-    <div class="w-full pt-0.5">
-      <button id="slack-btn" type="button"
-        class="btn-slack w-full py-3.5 sm:py-4 rounded-2xl flex flex-col items-center justify-center select-none touch-none">
-        <span id="slack-btn-main" class="text-xl sm:text-2xl font-black text-slate-900 tracking-wider">
-          👆 按住摸魚（立即開始計時）
-        </span>
-        <span id="slack-btn-sub" class="text-xs font-bold text-slate-800/80 mt-0.5">
-          放開＝瞬間切回 Excel 裝忙（電腦可按住空白鍵）
-        </span>
-      </button>
-    </div>
+    <!-- 按住摸魚大按鈕 -->
+    <button id="slack-btn" type="button" class="btn-slack w-full rounded-2xl py-3.5 px-4 text-center select-none">
+      <div id="btn-main-text" class="text-lg sm:text-xl font-black text-slate-900 leading-tight">
+        👆 按住摸魚（立即開始計時）
+      </div>
+      <div class="text-xs font-bold text-slate-800 mt-0.5">
+        放開＝瞬間切回 Excel 裝忙（電腦可按住空白鍵）
+      </div>
+    </button>
   </main>
 
-  <!-- ==================== 結算畫面與 9:16 戰績分享卡 ==================== -->
-  <section id="result-section" class="hidden w-full max-w-md flex-1 flex flex-col items-center justify-center py-1">
-    <div class="w-full max-w-[360px] rounded-3xl bg-white comic-box p-5 relative overflow-hidden">
-      <!-- 頂部狀態橫幅 -->
-      <div id="res-banner" class="-mx-5 -mt-5 mb-4 px-5 py-3 bg-rose-600 border-b-[3px] border-slate-900 flex items-center justify-between">
-        <span class="text-xs font-black text-white tracking-widest">🏢 薪水小偷結算單</span>
-        <span id="res-date" class="text-[11px] font-bold text-white/90 font-mono">2026.12.20</span>
+  <!-- 過關彈窗 -->
+  <div id="clear-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl comic-box w-full max-w-sm p-5 text-center">
+      <div class="inline-block px-3 py-1 rounded-full bg-emerald-100 border-2 border-emerald-600 text-emerald-800 text-xs font-black mb-2">
+        🎉 成功下班！KPI 達標
       </div>
+      <h2 id="clear-title" class="text-2xl font-black text-slate-900">Day 1 通關！</h2>
+      <p id="clear-subtitle" class="text-xs font-bold text-slate-600 mt-1">老闆完全沒發現你在偷薪水</p>
 
-      <!-- 結局與稱號 -->
-      <div class="flex items-center justify-between mb-3 gap-2">
-        <div>
-          <div id="res-outcome-tag" class="inline-block px-2.5 py-0.5 rounded-full bg-rose-100 border-2 border-slate-900 text-rose-800 text-xs font-black mb-1">
-            🚨 當場抓包！寫檢討報告
-          </div>
-          <h2 id="res-title" class="text-2xl font-black text-slate-900 leading-tight">手速太慢的社畜</h2>
+      <div class="grid grid-cols-2 gap-2 my-4">
+        <div class="bg-amber-50 rounded-2xl comic-box-sm p-2.5">
+          <div class="text-[11px] font-bold text-slate-500">本日偷到</div>
+          <div id="clear-day-money" class="text-xl font-black text-emerald-600">$0</div>
         </div>
-        <div id="res-stamp" class="stamp-pop px-2.5 py-1 rounded-xl border-[3px] border-rose-600 text-rose-600 font-black text-xs whitespace-nowrap">
-          慘遭滅口
+        <div class="bg-indigo-50 rounded-2xl comic-box-sm p-2.5">
+          <div class="text-[11px] font-bold text-slate-500">累計總薪水</div>
+          <div id="clear-total-money" class="text-xl font-black text-indigo-600">$0</div>
         </div>
       </div>
 
-      <!-- 數據三格 -->
-      <div class="grid grid-cols-3 gap-2 mb-3.5">
-        <div class="bg-indigo-50 rounded-xl border-2 border-slate-900 p-2 text-center">
-          <div class="text-[10px] font-bold text-indigo-800">最高闖關</div>
-          <div id="res-day" class="text-lg font-black text-indigo-600">Day 1</div>
-        </div>
-        <div class="bg-amber-50 rounded-xl border-2 border-slate-900 p-2 text-center">
-          <div class="text-[10px] font-bold text-amber-800">累計總薪水</div>
-          <div id="res-money" class="text-lg font-black text-emerald-600">$420</div>
-        </div>
-        <div class="bg-rose-50 rounded-xl border-2 border-slate-900 p-2 text-center">
-          <div class="text-[10px] font-bold text-rose-800">躲過老闆</div>
-          <div id="res-dodges" class="text-lg font-black text-rose-600">4 次</div>
-        </div>
-      </div>
+      <p id="next-day-preview" class="text-xs font-black text-amber-800 bg-amber-100 rounded-xl py-2 px-3 mb-4 border border-amber-400">
+        下一關：Day 2 週二・開會地獄（KPI $500）
+      </p>
 
-      <!-- 人資部毒舌評語 -->
-      <div class="bg-slate-100 rounded-2xl border-2 border-slate-900 p-3 mb-3">
-        <div class="text-[11px] font-black text-slate-500 mb-1">💬 人資部毒舌評語</div>
-        <p id="res-comment" class="text-xs sm:text-[13px] font-bold text-slate-800 leading-relaxed"></p>
-      </div>
-
-      <!-- 新紀錄提示 -->
-      <div id="new-record-banner" class="hidden mb-3 py-1.5 px-3 rounded-xl bg-amber-300 border-2 border-slate-900 text-center text-xs font-black text-slate-900">
-        🏆 恭喜刷新個人最高闖關紀錄！
-      </div>
-
-      <div class="text-center text-[10px] font-bold text-slate-400 tracking-wider">
-        SALARY THIEF SIMULATOR • 上班摸魚請小心老闆
-      </div>
-    </div>
-
-    <!-- 分享與重玩按鈕 -->
-    <div class="w-full max-w-[360px] mt-3 space-y-2">
-      <button id="download-png-btn" type="button"
-        class="w-full py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 comic-box-sm text-sm sm:text-base font-black text-slate-900 active:translate-y-0.5 transition flex items-center justify-center gap-2">
-        <span>📸</span>
-        <span>一鍵下載戰績圖 (PNG)</span>
+      <button id="next-day-btn" type="button" class="w-full py-3 rounded-2xl bg-emerald-400 hover:bg-emerald-300 comic-box-sm text-base font-black text-slate-900 active:translate-y-0.5">
+        前往下一天上班 👉
       </button>
-
-      <div class="grid grid-cols-2 gap-2">
-        <button id="copy-text-btn" type="button"
-          class="py-2.5 rounded-xl bg-white hover:bg-sky-50 comic-box-sm text-xs sm:text-sm font-black text-slate-800 active:translate-y-0.5 transition">
-          📋 複製戰績文字
-        </button>
-        <button id="replay-btn" type="button"
-          class="py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 comic-box-sm text-xs sm:text-sm font-black text-slate-900 active:translate-y-0.5 transition">
-          🔄 從 Day 1 重來
-        </button>
-      </div>
     </div>
-  </section>
-
-  <!-- Toast 輕量提示 -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-900 text-amber-300 text-xs font-black border-2 border-amber-400 shadow-lg opacity-0 pointer-events-none transition-all duration-200">
-    已複製！
   </div>
 
-  <!-- 隱藏 Canvas：繪製 9:16 戰績分享圖 -->
-  <canvas id="export-canvas" width="900" height="1600" class="hidden"></canvas>
+  <!-- 結算 / 失敗戰績彈窗 -->
+  <div id="gameover-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-amber-50 rounded-3xl comic-box w-full max-w-sm p-5 text-center relative overflow-hidden">
+      <div id="gameover-stamp" class="stamp-pop inline-block px-3 py-1 rounded-xl border-4 border-red-600 text-red-600 text-sm font-black mb-2">
+        🚨 當場抓包！
+      </div>
+      <h2 id="gameover-reason" class="text-xl font-black text-slate-900">你被老闆抓到在滑手機！</h2>
+
+      <!-- 戰績卡 -->
+      <div class="bg-white rounded-2xl comic-box-sm p-4 my-3 text-left">
+        <div class="flex items-center justify-between border-b-2 border-dashed border-slate-200 pb-2 mb-2">
+          <span class="text-xs font-bold text-slate-500">職場摸魚評級</span>
+          <span id="result-rank-badge" class="px-2 py-0.5 rounded-lg bg-amber-400 text-slate-900 text-xs font-black">薪水小偷</span>
+        </div>
+        <div id="result-title" class="text-lg font-black text-slate-900 mb-1">🐟 專業帶薪拉屎王</div>
+        <p id="result-comment" class="text-xs font-bold text-slate-600 mb-3">表現穩健，建議明天繼續保持低調。</p>
+
+        <div class="grid grid-cols-2 gap-2 text-center">
+          <div class="bg-slate-50 rounded-xl p-2 border border-slate-200">
+            <div class="text-[11px] font-bold text-slate-500">撐到天數</div>
+            <div id="result-day" class="text-lg font-black text-indigo-600">Day 1</div>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-2 border border-slate-200">
+            <div class="text-[11px] font-bold text-slate-500">累計偷薪水</div>
+            <div id="result-money" class="text-lg font-black text-emerald-600">$0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <button id="share-btn" type="button" class="w-full py-2.5 rounded-2xl bg-sky-400 hover:bg-sky-300 comic-box-sm text-sm font-black text-slate-900 active:translate-y-0.5">
+          📋 複製戰績文字去炫耀
+        </button>
+        <button id="retry-btn" type="button" class="w-full py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 comic-box-sm text-base font-black text-slate-900 active:translate-y-0.5">
+          🔄 重新挑戰（Day 1）
+        </button>
+      </div>
+    </div>
+  </div>
 
   <script>
-    /* ============================================================
-     * 1. 多天數關卡設定（Day 1 ~ Day 5 + Day 6 無盡加班煉獄）
-     * ============================================================ */
-    const DAY_DURATION = 20.0; // 每關 20 秒
-    const HIGHSCORE_KEY = 'salary_thief_challenge_v2';
-
-    const DAY_CONFIGS = [
-      {
-        day: 1,
-        name: '週一・藍色憂鬱',
-        kpi: 300,
-        rate: 1.0,
-        safeMin: 2.0, safeMax: 3.4,
-        warnMin: 0.95, warnMax: 1.25,
-        dangerMin: 1.0, dangerMax: 1.4,
-        fakeoutChance: 0.12,
-        doubleLookChance: 0.0
-      },
-      {
-        day: 2,
-        name: '週二・主管起疑',
-        kpi: 500,
-        rate: 1.2,
-        safeMin: 1.6, safeMax: 2.9,
-        warnMin: 0.80, warnMax: 1.05,
-        dangerMin: 1.0, dangerMax: 1.45,
-        fakeoutChance: 0.28,
-        doubleLookChance: 0.1
-      },
-      {
-        day: 3,
-        name: '週三・小週末衝刺',
-        kpi: 750,
-        rate: 1.4,
-        safeMin: 1.3, safeMax: 2.4,
-        warnMin: 0.65, warnMax: 0.88,
-        dangerMin: 0.95, dangerMax: 1.4,
-        fakeoutChance: 0.30,
-        doubleLookChance: 0.18
-      },
-      {
-        day: 4,
-        name: '週四・趕報告地獄',
-        kpi: 900,
-        rate: 1.6,
-        safeMin: 1.05, safeMax: 2.0,
-        warnMin: 0.58, warnMax: 0.78,
-        dangerMin: 0.9, dangerMax: 1.35,
-        fakeoutChance: 0.40,
-        doubleLookChance: 0.32
-      },
-      {
-        day: 5,
-        name: '週五・TGIF 終極考驗',
-        kpi: 1000,
-        rate: 2.0,
-        safeMin: 0.85, safeMax: 1.7,
-        warnMin: 0.48, warnMax: 0.68,
-        dangerMin: 0.85, dangerMax: 1.3,
-        fakeoutChance: 0.42,
-        doubleLookChance: 0.42
-      }
-    ];
-
+    /* ========= 關卡設定 ========= */
     function getDayConfig(dayNum) {
-      if (dayNum <= DAY_CONFIGS.length) return DAY_CONFIGS[dayNum - 1];
-      // Day 6+ 假日加班・無盡煉獄
+      const presets = {
+        1: { day: 1, name: '週一・藍色憂鬱', kpi: 300, rate: 1.0, safeMin: 1.8, safeMax: 3.1, warnMin: 0.72, warnMax: 1.05, dangerMin: 0.9, dangerMax: 1.4, fakeoutChance: 0.15, doubleLookChance: 0.1 },
+        2: { day: 2, name: '週二・開會地獄', kpi: 500, rate: 1.25, safeMin: 1.5, safeMax: 2.6, warnMin: 0.65, warnMax: 0.95, dangerMin: 0.9, dangerMax: 1.35, fakeoutChance: 0.22, doubleLookChance: 0.18 },
+        3: { day: 3, name: '週三・小週末', kpi: 700, rate: 1.5, safeMin: 1.25, safeMax: 2.25, warnMin: 0.58, warnMax: 0.85, dangerMin: 0.85, dangerMax: 1.3, fakeoutChance: 0.3, doubleLookChance: 0.25 },
+        4: { day: 4, name: '週四・撐住快到了', kpi: 900, rate: 1.75, safeMin: 1.05, safeMax: 1.95, warnMin: 0.52, warnMax: 0.75, dangerMin: 0.85, dangerMax: 1.3, fakeoutChance: 0.36, doubleLookChance: 0.32 },
+        5: { day: 5, name: '週五・決戰下班前', kpi: 1000, rate: 2.0, safeMin: 0.9, safeMax: 1.7, warnMin: 0.48, warnMax: 0.68, dangerMin: 0.8, dangerMax: 1.25, fakeoutChance: 0.42, doubleLookChance: 0.38 }
+      };
+      if (presets[dayNum]) return presets[dayNum];
       const extra = dayNum - 5;
       return {
         day: dayNum,
@@ -460,12 +369,12 @@
         dangerMin: 0.8,
         dangerMax: 1.25,
         fakeoutChance: 0.45,
-        doubleLookChance: Math.min(0.55, 0.42 + extra * 0.04)
+        doubleLookChance: Math.min(0.55, 0.42 + extra * 0.03)
       };
     }
 
     const SLACK_ACTIVITIES = [
-      { emoji: '📱', tag: 'Threads.app', text: '偷滑 Threads 看脆友吵架...' },
+      { emoji: '📱', tag: 'Threads.app', text: '狂滑脆看別人的職場鬼故事...' },
       { emoji: '🚽', tag: '茶水間/廁所', text: '帶薪拉屎中，順便刷短影音...' },
       { emoji: '🧋', tag: '揪團訂飲料', text: '偷偷研究手搖飲隱藏菜單...' },
       { emoji: '🛒', tag: '蝦皮購物', text: '趁免運日狂看網拍比價...' },
@@ -474,5 +383,465 @@
       { emoji: '✈️', tag: '廉航機票', text: '搜尋下個月去東京的機票...' }
     ];
 
-    /* 7 種職場搞笑稱號評定 */
-    function evaluateTitle(dayReached,
+    /* ========= 7 種職場搞笑稱號評定 ========= */
+    function evaluateTitle(dayReached, totalMoney) {
+      if (totalMoney < 200) {
+        return { badge: '菜鳥等級', title: '🐣 乖寶寶社畜', comment: '摸魚功力太淺，老闆一轉頭你就心虛，還是乖乖做報表吧！' };
+      } else if (totalMoney < 600) {
+        return { badge: '見習小偷', title: '☕ 茶水間常客', comment: '剛學會帶薪泡咖啡，距離真正的薪水小偷還有一段路。' };
+      } else if (totalMoney < 1400) {
+        return { badge: '資深摸魚', title: '🚽 專業帶薪拉屎王', comment: '每天在廁所待滿 40 分鐘，公司衛生紙有一半是你用掉的。' };
+      } else if (totalMoney < 2600) {
+        return { badge: '高階潛行', title: '🥷 Excel 影分身大師', comment: 'Alt+Tab 速度比光速還快，老闆永遠只看到你的財務報表。' };
+      } else if (totalMoney < 4200) {
+        return { badge: '傳說等級', title: '🐟 薪水小偷特級廚師', comment: '公司發的不是薪水，是你憑實力偷來的精神賠償金！' };
+      } else if (dayReached <= 5) {
+        return { badge: '神級演技', title: '👑 職場奧斯卡影帝', comment: '明明整週都在滑手機，年底考績竟然還能拿甲等！' };
+      } else {
+        return { badge: '無盡神話', title: '⚡ 資本主義終結者', comment: `竟然撐到 Day ${dayReached} 還偷了 $${totalMoney}！老闆該改叫你一聲大哥！` };
+      }
+    }
+
+    /* ========= Web Audio 合成音效 ========= */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.08, vol = 0.12) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      gain.gain.setValueAtTime(vol, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + duration);
+    }
+
+    function playCoinSound() {
+      playTone(880, 'triangle', 0.07, 0.08);
+      setTimeout(() => playTone(1320, 'triangle', 0.09, 0.07), 45);
+    }
+
+    function playWarnSound() {
+      playTone(340, 'sawtooth', 0.12, 0.08);
+    }
+
+    function playDangerSound() {
+      playTone(180, 'sawtooth', 0.18, 0.14);
+      setTimeout(() => playTone(140, 'sawtooth', 0.22, 0.14), 90);
+    }
+
+    function playWinSound() {
+      [523, 659, 784, 1046].forEach((f, i) => {
+        setTimeout(() => playTone(f, 'triangle', 0.14, 0.1), i * 85);
+      });
+    }
+
+    /* ========= 遊戲狀態 ========= */
+    const DAY_DURATION = 20.0;
+    let currentDay = 1;
+    let dayConfig = getDayConfig(1);
+    let timeLeft = DAY_DURATION;
+    let dayMoney = 0;
+    let totalMoney = 0;
+    let comboTime = 0;
+    let gameState = 'idle'; // idle, playing, cleared, gameover
+    let bossState = 'safe'; // safe, warn, danger
+    let bossTimer = 0;
+    let isSlacking = false;
+    let lastFrameTime = 0;
+    let coinTickAcc = 0;
+    let activityIndex = 0;
+    let rafId = null;
+
+    let highDay = Number(localStorage.getItem('moyu_high_day') || 1);
+    let highMoney = Number(localStorage.getItem('moyu_high_money') || 0);
+
+    /* ========= DOM 元素 ========= */
+    const elHighscore = document.getElementById('highscore-display');
+    const elSoundToggle = document.getElementById('sound-toggle');
+    const elSoundIcon = document.getElementById('sound-icon');
+    const elSoundLabel = document.getElementById('sound-label');
+    const elDayBadge = document.getElementById('day-badge');
+    const elDayName = document.getElementById('day-name');
+    const elRateBadge = document.getElementById('rate-badge');
+    const elKpiText = document.getElementById('kpi-text');
+    const elKpiBar = document.getElementById('kpi-bar');
+    const elTimer = document.getElementById('timer-display');
+    const elMoney = document.getElementById('money-display');
+    const elCombo = document.getElementById('combo-display');
+    const elStageBox = document.getElementById('stage-box');
+    const elStatusPill = document.getElementById('status-pill');
+    const elBossAlertIcon = document.getElementById('boss-alert-icon');
+    const elCoinLayer = document.getElementById('coin-layer');
+    const elIdleTip = document.getElementById('idle-tip');
+    const elIdleSubtip = document.getElementById('idle-subtip');
+    const elBossSafe = document.getElementById('boss-svg-safe');
+    const elBossWarn = document.getElementById('boss-svg-warn');
+    const elBossDanger = document.getElementById('boss-svg-danger');
+    const elDeskCard = document.getElementById('desk-card');
+    const elScreenTag = document.getElementById('screen-tag');
+    const elScreenEmoji = document.getElementById('screen-emoji');
+    const elScreenText = document.getElementById('screen-text');
+    const elPlayerFace = document.getElementById('player-face');
+    const elPlayerBadge = document.getElementById('player-badge');
+    const elSlackBtn = document.getElementById('slack-btn');
+    const elBtnMainText = document.getElementById('btn-main-text');
+
+    const elClearModal = document.getElementById('clear-modal');
+    const elClearTitle = document.getElementById('clear-title');
+    const elClearDayMoney = document.getElementById('clear-day-money');
+    const elClearTotalMoney = document.getElementById('clear-total-money');
+    const elNextDayPreview = document.getElementById('next-day-preview');
+    const elNextDayBtn = document.getElementById('next-day-btn');
+
+    const elGameoverModal = document.getElementById('gameover-modal');
+    const elGameoverStamp = document.getElementById('gameover-stamp');
+    const elGameoverReason = document.getElementById('gameover-reason');
+    const elResultRankBadge = document.getElementById('result-rank-badge');
+    const elResultTitle = document.getElementById('result-title');
+    const elResultComment = document.getElementById('result-comment');
+    const elResultDay = document.getElementById('result-day');
+    const elResultMoney = document.getElementById('result-money');
+    const elShareBtn = document.getElementById('share-btn');
+    const elRetryBtn = document.getElementById('retry-btn');
+
+    function randRange(min, max) {
+      return min + Math.random() * (max - min);
+    }
+
+    function updateHighscoreUI() {
+      if (currentDay > highDay) {
+        highDay = currentDay;
+        localStorage.setItem('moyu_high_day', String(highDay));
+      }
+      if (Math.floor(totalMoney) > highMoney) {
+        highMoney = Math.floor(totalMoney);
+        localStorage.setItem('moyu_high_money', String(highMoney));
+      }
+      elHighscore.textContent = `Day ${highDay} / $${highMoney}`;
+    }
+
+    function setBossVisual(state) {
+      bossState = state;
+      elBossSafe.classList.add('hidden');
+      elBossWarn.classList.add('hidden');
+      elBossDanger.classList.add('hidden');
+      elStageBox.classList.remove('warn-border', 'danger-border');
+      elBossAlertIcon.classList.add('hidden');
+
+      if (state === 'safe') {
+        elBossSafe.classList.remove('hidden');
+        if (gameState === 'playing') {
+          elStatusPill.className = 'px-2.5 py-1 rounded-full text-xs font-black bg-emerald-600 text-white border-2 border-slate-900 shadow-sm';
+          elStatusPill.textContent = '● 老闆背對中・安全摸魚';
+        }
+      } else if (state === 'warn') {
+        elBossWarn.classList.remove('hidden');
+        elStageBox.classList.add('warn-border');
+        elStatusPill.className = 'px-2.5 py-1 rounded-full text-xs font-black bg-amber-500 text-slate-900 border-2 border-slate-900 shadow-sm';
+        elStatusPill.textContent = '⚠️ 老闆肩膀動了一下...';
+        playWarnSound();
+      } else if (state === 'danger') {
+        elBossDanger.classList.remove('hidden');
+        elStageBox.classList.add('danger-border');
+        elBossAlertIcon.classList.remove('hidden');
+        elStatusPill.className = 'px-2.5 py-1 rounded-full text-xs font-black bg-red-600 text-white border-2 border-slate-900 shadow-sm';
+        elStatusPill.textContent = '🚨 老闆回頭了！快放手裝忙！';
+        playDangerSound();
+      }
+    }
+
+    function updateDeskUI() {
+      if (isSlacking) {
+        const act = SLACK_ACTIVITIES[activityIndex % SLACK_ACTIVITIES.length];
+        elDeskCard.className = 'bg-emerald-200 rounded-2xl comic-box-sm p-2.5 flex items-center justify-between gap-2 z-10 transition-colors';
+        elScreenTag.className = 'text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-500 text-slate-900 truncate';
+        elScreenTag.textContent = act.tag;
+        elScreenEmoji.textContent = act.emoji;
+        elScreenText.textContent = act.text;
+        elPlayerFace.textContent = '😏';
+        elPlayerBadge.textContent = '爽偷薪水';
+        elPlayerBadge.className = 'mt-1 px-1.5 py-0.5 rounded bg-emerald-700 text-white text-[10px] font-black';
+        elSlackBtn.classList.add('is-slacking');
+        elBtnMainText.textContent = '🐟 正在偷薪水中...（放開裝忙）';
+      } else {
+        elDeskCard.className = 'bg-amber-200 rounded-2xl comic-box-sm p-2.5 flex items-center justify-between gap-2 z-10 transition-colors';
+        elScreenTag.className = 'text-[10px] font-black px-1.5 py-0.5 rounded bg-emerald-700 text-emerald-100 truncate';
+        elScreenTag.textContent = 'Excel 報表.xlsx';
+        elScreenEmoji.textContent = '📊';
+        elScreenText.textContent = '正在認真核對 Q4 財務報表...';
+        elPlayerFace.textContent = '🤓';
+        elPlayerBadge.textContent = '認真裝忙';
+        elPlayerBadge.className = 'mt-1 px-1.5 py-0.5 rounded bg-slate-900 text-white text-[10px] font-black';
+        elSlackBtn.classList.remove('is-slacking');
+        elBtnMainText.textContent = gameState === 'idle' ? '👆 按住摸魚（立即開始計時）' : '👆 按住繼續摸魚';
+      }
+    }
+
+    function spawnCoinPop(amount) {
+      const span = document.createElement('span');
+      span.className = 'coin-pop text-base sm:text-lg';
+      span.textContent = `+$${amount}`;
+      span.style.left = `${35 + Math.random() * 30}%`;
+      span.style.top = `${52 + Math.random() * 14}%`;
+      elCoinLayer.appendChild(span);
+      setTimeout(() => span.remove(), 860);
+    }
+
+    function updateHud() {
+      elTimer.textContent = `${Math.max(0, timeLeft).toFixed(1)}s`;
+      const dayEarned = Math.floor(dayMoney);
+      const totalEarned = Math.floor(totalMoney);
+      elMoney.textContent = `$${totalEarned}`;
+      const comboMult = Math.min(2.5, 1.0 + Math.floor(comboTime / 1.5) * 0.25);
+      elCombo.textContent = `x${comboMult.toFixed(1)}`;
+
+      elKpiText.textContent = `$${dayEarned} / $${dayConfig.kpi}`;
+      const pct = Math.min(100, (dayEarned / dayConfig.kpi) * 100);
+      elKpiBar.style.width = `${pct}%`;
+      elKpiBar.className = pct >= 100
+        ? 'h-full bg-emerald-500 transition-all duration-100'
+        : 'h-full bg-amber-400 transition-all duration-100';
+    }
+
+    function setupDay(dayNum) {
+      currentDay = dayNum;
+      dayConfig = getDayConfig(dayNum);
+      timeLeft = DAY_DURATION;
+      dayMoney = 0;
+      comboTime = 0;
+      coinTickAcc = 0;
+      isSlacking = false;
+      gameState = 'idle';
+
+      elDayBadge.textContent = `Day ${dayConfig.day}`;
+      elDayName.textContent = dayConfig.name;
+      elRateBadge.textContent = `${dayConfig.rate}x 費率`;
+      elIdleTip.classList.remove('hidden');
+      elIdleSubtip.textContent = `撐過 20 秒且摸滿 $${dayConfig.kpi} 即可進入 Day ${dayConfig.day + 1}`;
+      elStatusPill.className = 'px-2.5 py-1 rounded-full text-xs font-black bg-emerald-600 text-white border-2 border-slate-900 shadow-sm';
+      elStatusPill.textContent = '● 待機中・按住摸魚鍵開始計時';
+
+      setBossVisual('safe');
+      bossTimer = randRange(dayConfig.safeMin, dayConfig.safeMax);
+      updateDeskUI();
+      updateHud();
+      updateHighscoreUI();
+    }
+
+    function triggerGameOver(reasonType) {
+      gameState = 'gameover';
+      isSlacking = false;
+      updateDeskUI();
+      updateHighscoreUI();
+
+      if (reasonType === 'caught') {
+        elGameoverStamp.textContent = '🚨 當場抓包！';
+        elGameoverReason.textContent = '老闆回頭抓到你正在偷薪水！';
+        playDangerSound();
+      } else {
+        elGameoverStamp.textContent = '📉 KPI 未達標';
+        elGameoverReason.textContent = `下班了但今日只摸到 $${Math.floor(dayMoney)} / $${dayConfig.kpi}`;
+        playWarnSound();
+      }
+
+      const evalRes = evaluateTitle(currentDay, Math.floor(totalMoney));
+      elResultRankBadge.textContent = evalRes.badge;
+      elResultTitle.textContent = evalRes.title;
+      elResultComment.textContent = evalRes.comment;
+      elResultDay.textContent = `Day ${currentDay}`;
+      elResultMoney.textContent = `$${Math.floor(totalMoney)}`;
+
+      elGameoverModal.classList.remove('hidden');
+      elGameoverModal.classList.add('flex');
+    }
+
+    function triggerDayClear() {
+      gameState = 'cleared';
+      isSlacking = false;
+      updateDeskUI();
+      updateHighscoreUI();
+      playWinSound();
+
+      const nextCfg = getDayConfig(currentDay + 1);
+      elClearTitle.textContent = `Day ${currentDay} 通關！`;
+      elClearDayMoney.textContent = `$${Math.floor(dayMoney)}`;
+      elClearTotalMoney.textContent = `$${Math.floor(totalMoney)}`;
+      elNextDayPreview.textContent = `下一關：Day ${nextCfg.day} ${nextCfg.name}（KPI $${nextCfg.kpi}）`;
+
+      elClearModal.classList.remove('hidden');
+      elClearModal.classList.add('flex');
+    }
+
+    function gameLoop(timestamp) {
+      if (!lastFrameTime) lastFrameTime = timestamp;
+      const dt = Math.min(0.1, (timestamp - lastFrameTime) / 1000);
+      lastFrameTime = timestamp;
+
+      if (gameState === 'playing') {
+        timeLeft -= dt;
+
+        // 老闆狀態機
+        bossTimer -= dt;
+        if (bossTimer <= 0) {
+          if (bossState === 'safe') {
+            setBossVisual('warn');
+            bossTimer = randRange(dayConfig.warnMin, dayConfig.warnMax);
+          } else if (bossState === 'warn') {
+            if (Math.random() < dayConfig.fakeoutChance) {
+              // 假動作，沒回頭
+              setBossVisual('safe');
+              bossTimer = randRange(dayConfig.safeMin * 0.7, dayConfig.safeMax * 0.85);
+            } else {
+              setBossVisual('danger');
+              bossTimer = randRange(dayConfig.dangerMin, dayConfig.dangerMax);
+            }
+          } else if (bossState === 'danger') {
+            if (Math.random() < dayConfig.doubleLookChance) {
+              // 回馬槍前先短暫安全一下
+              setBossVisual('safe');
+              bossTimer = randRange(0.45, 0.75);
+            } else {
+              setBossVisual('safe');
+              bossTimer = randRange(dayConfig.safeMin, dayConfig.safeMax);
+            }
+          }
+        }
+
+        // 檢查是否被抓包
+        if (bossState === 'danger' && isSlacking) {
+          triggerGameOver('caught');
+        } else if (isSlacking) {
+          comboTime += dt;
+          const comboMult = Math.min(2.5, 1.0 + Math.floor(comboTime / 1.5) * 0.25);
+          const basePerSec = 38 * dayConfig.rate;
+          const gain = basePerSec * comboMult * dt;
+          dayMoney += gain;
+          totalMoney += gain;
+
+          coinTickAcc += dt;
+          if (coinTickAcc >= 0.32) {
+            coinTickAcc = 0;
+            const popVal = Math.max(5, Math.round(basePerSec * comboMult * 0.32));
+            spawnCoinPop(popVal);
+            playCoinSound();
+          }
+        } else {
+          comboTime = Math.max(0, comboTime - dt * 1.5);
+        }
+
+        // 檢查時間到
+        if (gameState === 'playing' && timeLeft <= 0) {
+          timeLeft = 0;
+          updateHud();
+          if (Math.floor(dayMoney) >= dayConfig.kpi) {
+            triggerDayClear();
+          } else {
+            triggerGameOver('kpi');
+          }
+        } else {
+          updateHud();
+        }
+      }
+
+      rafId = requestAnimationFrame(gameLoop);
+    }
+
+    /* ========= 互動控制（相容手機觸控、滑鼠與空白鍵） ========= */
+    function startSlacking(e) {
+      if (e) e.preventDefault();
+      if (gameState === 'cleared' || gameState === 'gameover') return;
+      getAudioCtx();
+
+      if (gameState === 'idle') {
+        gameState = 'playing';
+        elIdleTip.classList.add('hidden');
+        setBossVisual('safe');
+      }
+
+      if (!isSlacking) {
+        isSlacking = true;
+        activityIndex = Math.floor(Math.random() * SLACK_ACTIVITIES.length);
+        updateDeskUI();
+      }
+    }
+
+    function stopSlacking(e) {
+      if (e) e.preventDefault();
+      if (isSlacking) {
+        isSlacking = false;
+        updateDeskUI();
+      }
+    }
+
+    elSlackBtn.addEventListener('pointerdown', startSlacking);
+    window.addEventListener('pointerup', stopSlacking);
+    window.addEventListener('pointercancel', stopSlacking);
+    elSlackBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && !e.repeat) {
+        startSlacking(e);
+      }
+    });
+    window.addEventListener('keyup', (e) => {
+      if (e.code === 'Space') {
+        stopSlacking(e);
+      }
+    });
+
+    elSoundToggle.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      elSoundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+      elSoundLabel.textContent = soundEnabled ? '音效' : '靜音';
+      if (soundEnabled) playCoinSound();
+    });
+
+    elNextDayBtn.addEventListener('click', () => {
+      elClearModal.classList.add('hidden');
+      elClearModal.classList.remove('flex');
+      setupDay(currentDay + 1);
+    });
+
+    elRetryBtn.addEventListener('click', () => {
+      elGameoverModal.classList.add('hidden');
+      elGameoverModal.classList.remove('flex');
+      totalMoney = 0;
+      setupDay(1);
+    });
+
+    elShareBtn.addEventListener('click', async () => {
+      const evalRes = evaluateTitle(currentDay, Math.floor(totalMoney));
+      const shareText = `🐟 我在《薪水小偷：摸魚模擬器》撐到了 Day ${currentDay}，共偷了 $${Math.floor(totalMoney)} 薪水！\n獲得稱號：【${evalRes.title}】\n你也來挑戰看看能偷幾天👉 ${window.location.href}`;
+      try {
+        await navigator.clipboard.writeText(shareText);
+        elShareBtn.textContent = '✅ 已複製！快去貼給朋友炫耀';
+        setTimeout(() => { elShareBtn.textContent = '📋 複製戰績文字去炫耀'; }, 2000);
+      } catch {
+        prompt('請手動複製下方戰績：', shareText);
+      }
+    });
+
+    // 啟動
+    setupDay(1);
+    rafId = requestAnimationFrame(gameLoop);
+  </script>
+</body>
+</html>
